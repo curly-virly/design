@@ -1150,19 +1150,6 @@ export const icons = {
    "bulb-8": "red"
   },
   "body": "<path class=\"line\" d=\"M3 20C3 9 14 17 21 4\"/><circle class=\"shape\" cx=\"4.98\" cy=\"18.59\" r=\"0.6\"/><circle class=\"shape\" cx=\"2.69\" cy=\"14.21\" r=\"0.6\"/><circle class=\"shape\" cx=\"7.54\" cy=\"15.30\" r=\"0.6\"/><circle class=\"shape\" cx=\"9.42\" cy=\"10.77\" r=\"0.6\"/><circle class=\"shape\" cx=\"13.79\" cy=\"13.30\" r=\"0.6\"/><circle class=\"shape\" cx=\"14.76\" cy=\"8.48\" r=\"0.6\"/><circle class=\"shape\" cx=\"19.74\" cy=\"9.12\" r=\"0.6\"/><circle class=\"shape\" cx=\"18.64\" cy=\"4.28\" r=\"0.6\"/>"
- },
- "duck": {
-  "label": "Duck",
-  "group": "teams",
-  "replaces": [
-   "🦆"
-  ],
-  "parts": {
-   "body": "gold",
-   "bill": "orange"
-  },
-  "detail": "ink",
-  "body": "<path class=\"shape\" d=\"M5.5 8.5C5.5 5.5 7.3 3.5 9.7 3.5S13.9 5.5 13.9 8c0 1.6-.6 2.6-1.2 3.4 1.4.4 3-.1 4.3-1.2 1.5-1.3 3-1.6 4.5-1.8-.5 2.6-.3 5.6-2.3 8.4-1.8 2.5-4.8 3.7-7.8 3.7-4.4 0-7.4-2.5-7.4-6.1 0-1.8 1-3 2.2-3.8-.8-.6-1.2-1.3-1.2-2.1Z\"/><path class=\"shape\" d=\"M5.8 7.2C4.3 6.9 2.7 7.3 2.3 8.3c.4 1 2 1.4 3.5 1.1Z\"/><path class=\"detail\" d=\"M9.5 14.5c1.5 2 5 2.3 7.8-.6\"/><circle class=\"dot\" fill=\"currentColor\" stroke=\"none\" cx=\"9.6\" cy=\"6.8\" r=\"0.9\"/>"
  }
 };
 
@@ -1297,8 +1284,7 @@ export const byReplaces = {
  "Info": "info",
  "ℹ️": "info",
  "Trash2": "trash",
- "🗑️": "trash",
- "🦆": "duck"
+ "🗑️": "trash"
 };
 
 /** Part names of an icon in drawing order, with their default colour names (icons/natural.css), plus "detail". */

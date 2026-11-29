@@ -1017,16 +1017,5 @@
       "bulb-7": "patina",
       "bulb-8": "red"
     }
-  },
-  "duck": {
-    "label": "Duck",
-    "group": "teams",
-    "replaces": [
-      "🦆"
-    ],
-    "parts": {
-      "body": "gold",
-      "bill": "orange"
-    }
   }
 }
