@@ -38,3 +38,19 @@ Every repo under `curly-virly` is one of three kinds. In cloud sessions they are
 ## GitHub access
 
 - If the GitHub MCP tools (`mcp__github__*`) fail or are missing, don't stop: use `gh api` instead (e.g. `gh api repos/curly-virly/<repo>/issues -f title=... -f body=...`, `-X PATCH .../issues/N`, `.../issues/N/comments`, `.../pulls`). `gh auth status` may report an invalid token; ignore it, the API calls still work. Project-board (GraphQL) work stays local-only, see `vps-app-hosting/PROJECTS.md`.
+
+## Agent loop
+
+This repo is in the agent loop (`curly-virly/agent-loop`: `SPEC.md`, prompts, `repos.md`; kind docs/config, `approve` mode,
+since 2026-12-02). Issues with `ready` are built, checked and merged by agents; the rules there apply here, and this section
+adds what is specific to this repo. New issues for the loop use the **Intent** template.
+
+- **Requests**: when Jens asks for something to be built, follow agent-loop `prompts/planner.md`: intent issues, then
+  suggest the loop (`ready`). If he asks for a direct session anyway, say first that it bypasses the loop.
+- **Checks**: `node scripts/build-icons.mjs` leaves no diff; `specimen/index.html` and `specimen/icons.html` render with no
+  console errors (Playwright).
+- **Evaluator command**: none. The evaluator reads the diff against each criterion and opens the specimen pages the change
+  touches (screenshot in the PR).
+- **High-risk paths** (always wait for `merge-ok`): `DESIGN.md`, `tokens.css`, `palettes/`, `assets/legi-mark.svg`, and any
+  change to how apps use the package (needs a PR note on what apps must change).
+- **Not for the loop**: rule changes without Jens's approval (`decision` first, see above).
