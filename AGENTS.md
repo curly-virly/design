@@ -32,7 +32,7 @@ Every repo under `curly-virly` is one of three kinds. In cloud sessions they are
 | **Project** | Things we make and keep; no users, no server | `3d` (OpenSCAD/STL models), `dnd` (printable paper props), `Circuits` (electronics builds) | No |
 
 - Work in the repo that owns the thing. If a task needs a change in another repo, say so (or open an issue there); don't edit it from here.
-- Security reminder (App and Supporting repos): before starting work in a session, list open `security` issues (`gh issue list -R curly-virly/<this repo> --label security --state open`, and the same for `vps-app-hosting`) and tell Jens about them in one or two lines, once per session, even if the task is unrelated. Say nothing if there are none.
+- Security reminder (App and Supporting repos): before starting work in a session, list open `security` issues (`gh issue list -R curly-virly/<this repo> --label security --state open`, and the same for `vps-app-hosting`) and tell Jens about them in one or two lines, once per session, even if the task is unrelated. Sort worst first and show each one's severity label (`sev:critical`, `sev:high`, `sev:medium`, `sev:low`; no label: say "no severity" and set one); a new `security` issue always gets exactly one. Say nothing if there are none.
 - Apps follow `design` for looks and `vps-app-hosting` for anything about the server. Apps only need to know "push to `main` deploys".
 - Project repos have no deploy, CI or server: a README per project folder is the documentation. Anything shared across repos (design, server) is not duplicated into them.
 
