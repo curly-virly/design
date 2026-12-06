@@ -28,7 +28,7 @@ Every repo under `curly-virly` is one of three kinds. In cloud sessions they are
 | Kind | What it is | Repos | Deploys? |
 |---|---|---|---|
 | **App** | A live site or service; users see it | `crumb-radar`, `fjallripa`, `taskmaster`, `the-hunt`, `verflick`, `workout` | Yes: push to `main` |
-| **Supporting** | Serves the apps; not an app | `design` (shared design system), `legi-nu` (the legi.nu showcase site: points to the things we want to show off; deploys on push to `main` like an app), `vps-app-hosting` (the server `jolly-dragon`: Caddy, deploy pipeline, logs, issue labels) | `legi-nu`: yes; others no |
+| **Supporting** | Serves the apps; not an app | `design` (shared design system), `legi-nu` (the legi.nu showcase site: points to the things we want to show off; deploys on push to `main` like an app), `vps-app-hosting` (the server `jolly-dragon`: Caddy, deploy pipeline, logs), `agent-loop` (the agent loop: spec, prompts and the issue labels) | `legi-nu`: yes; others no |
 | **Project** | Things we make and keep; no users, no server | `3d` (OpenSCAD/STL models), `dnd` (printable paper props), `Circuits` (electronics builds) | No |
 
 - Work in the repo that owns the thing. If a task needs a change in another repo, say so (or open an issue there); don't edit it from here.
@@ -39,6 +39,7 @@ Every repo under `curly-virly` is one of three kinds. In cloud sessions they are
 ## GitHub access
 
 - If the GitHub MCP tools (`mcp__github__*`) fail or are missing, don't stop: use `gh api` instead (e.g. `gh api repos/curly-virly/<repo>/issues -f title=... -f body=...`, `-X PATCH .../issues/N`, `.../issues/N/comments`, `.../pulls`). `gh auth status` may report an invalid token; ignore it, the API calls still work. Project-board (GraphQL) work stays local-only, see `vps-app-hosting/PROJECTS.md`.
+- **Issues and branches:** every branch links to its issue. Before starting, find or open the issue (no issue, no branch); comment on it with the branch name when work starts and again when pushed. Put `Refs #N` (or `Fixes #N`) in every commit and PR. When the branch merges or is dropped, say so on the issue.
 
 ## Agent loop
 
