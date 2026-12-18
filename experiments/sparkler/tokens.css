@@ -1,0 +1,29 @@
+/* Sparkler: experimental, see SPEC.md */
+:root {
+  --sp-night-top: #0f1640;
+  --sp-night: #1c2463;
+  --sp-dusk: #3a2a6b;
+  --sp-duck: #ffcc33;
+  --sp-duck-light: #fff08a;
+  --sp-duck-shade: #d9901a;
+  --sp-beak: #e8553a;
+  --sp-beak-shade: #a8302a;
+  --sp-spark: #fff6d8;
+  --sp-flame: #ffb347;
+  --sp-glass: rgba(14, 10, 20, .72);
+  --sp-text: #fff3e0;
+  --sp-text-dim: #b8b4d8;
+
+  --sp-radius: 28px;
+  --sp-radius-pill: 999px;
+  --sp-gloss: radial-gradient(120% 90% at 30% 20%, var(--sp-duck-light), var(--sp-duck) 45%, var(--sp-duck-shade));
+  --sp-gloss-beak: radial-gradient(120% 90% at 30% 20%, #ff8a6a, var(--sp-beak) 50%, var(--sp-beak-shade));
+  --sp-sky: linear-gradient(180deg, var(--sp-night-top), var(--sp-night) 60%, var(--sp-dusk));
+  --sp-glow: 0 0 12px var(--sp-spark), 0 0 40px var(--sp-flame), 0 0 90px rgba(255,179,71,.35);
+  --sp-lift: 0 10px 24px rgba(0,0,0,.45), inset 0 -6px 12px rgba(0,0,0,.18), inset 0 4px 8px rgba(255,255,255,.35);
+  --sp-rim: inset 0 1px 0 rgba(255,255,255,.18);
+  --sp-blur: blur(14px);
+  --sp-ignite: 300ms cubic-bezier(.2,1.4,.4,1);
+  --sp-font-head: "Fredoka", system-ui, sans-serif;
+  --sp-font-body: "Nunito", system-ui, sans-serif;
+}

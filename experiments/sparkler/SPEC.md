@@ -1,0 +1,20 @@
+# Sparkler (experimental)
+
+Experimental spec. Ignores `DESIGN.md` on purpose. Not for apps unless promoted. Refs #24.
+
+Mood: a toy at night with one bright light. Celebrating at dusk.
+
+## Rules
+
+1. **Night field.** Backgrounds are deep indigo, darker at the top, with a hint of violet at the horizon.
+2. **Toy surfaces.** Things look like soft vinyl: rounded, chunky and glossy. Use one highlight at the top-left and a darker shade at the bottom-right. No outlines.
+3. **One light source per view.** It's the spark: white-gold, with glow and falling particles. Everything else is lit warm from that side.
+4. **Hero is yellow.** The main element (main button, hero card) is duck-yellow. Red-orange is for its parts: caps, tips and the action edge.
+5. **Bokeh depth.** Secondary content sits behind a blur, with soft out-of-focus dots of light. Only the hero is sharp.
+6. **Cool attitude.** Dark glass (the sunglasses) for overlays and sheets: near-black, translucent, with a rim highlight.
+7. **Motion = ignition.** Things appear with a short flare (scale 0.9→1, glow 0→1→0.4, 300 ms). Particles may drift down slowly.
+8. **Type.** Rounded and heavy for headings (Fredoka, 600). Body text in Nunito. Body text is warm white, never pure white.
+
+## Tokens
+
+See `tokens.css`. Preview: `specimen.html`.
