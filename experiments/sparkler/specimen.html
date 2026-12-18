@@ -2,12 +2,14 @@
 <title>Sparkler specimen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap">
 <link rel="stylesheet" href="tokens.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--sp-sky);color:var(--sp-text);font:16px/1.5 var(--sp-font-body);overflow-x:hidden;position:relative}
 .bokeh{position:fixed;inset:0;pointer-events:none}
 .bokeh i{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5}
-main{position:relative;max-width:420px;margin:0 auto;padding:48px 16px 120px}
+main{position:relative;max-width:420px;margin:0 auto;padding:0 16px 120px}
+.hero{display:block;width:calc(100% + 32px);margin:0 -16px 8px;height:58vh;min-height:360px}
 h1{font:600 2.4rem/1.1 var(--sp-font-head);margin:0 0 4px}
 p.dim{color:var(--sp-text-dim);margin:0 0 32px}
 .spark{position:relative;height:200px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:24px}
@@ -28,7 +30,7 @@ p.dim{color:var(--sp-text-dim);margin:0 0 32px}
 </style></head><body>
 <div class="bokeh" id="bokeh"></div>
 <main>
-  <div class="spark" id="spark"><div class="flare"></div><div class="stick"></div></div>
+  <canvas id="hero" class="hero"></canvas>
   <h1>Sparkler</h1>
   <p class="dim">Experimental: a toy, at night, holding one bright light.</p>
   <div class="card"><h2>Hero card</h2>Glossy vinyl yellow. One per view.</div>
@@ -45,8 +47,8 @@ p.dim{color:var(--sp-text-dim);margin:0 0 32px}
 <div class="dock"><button class="btn">Light it</button></div>
 <script>
 const b=document.getElementById('bokeh'),c=['#ffb347','#e8553a','#fff6d8','#7a8cff'];
-for(let i=0;i<14;i++){const e=document.createElement('i'),s=10+Math.random()*30;Object.assign(e.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',top:55+Math.random()*40+'%',background:c[i%4]});b.appendChild(e)}
-const sp=document.getElementById('spark');
-for(let i=0;i<24;i++){const p=document.createElement('span');p.className='p';const a=-Math.PI/2+(Math.random()-.5)*1.6,r=40+Math.random()*60;p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',Math.sin(a)*r+'px');p.style.animationDelay=Math.random()*1.2+'s';sp.appendChild(p)}
+for(let i=0;i<8;i++){const e=document.createElement('i'),s=10+Math.random()*30;Object.assign(e.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',top:55+Math.random()*40+'%',background:c[i%4]});b.appendChild(e)}
 document.querySelector('.btn').onclick=()=>{const k=document.querySelector('.card');k.style.animation='none';k.offsetWidth;k.style.animation=''};
-</script></body></html>
+</script>
+<script type="module">import {mountSparkler} from "./scene.js"; mountSparkler(document.getElementById("hero"));</script>
+</body></html>

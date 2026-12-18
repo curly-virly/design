@@ -4,6 +4,8 @@ Experimental spec. Ignores `DESIGN.md` on purpose. Not for apps unless promoted.
 
 Mood: a toy at night with one bright light. Celebrating at dusk.
 
+**Hero is 3D.** The main subject is a real-time 3D toy (three.js, glossy vinyl, bloom). See `scene.js`: built from rounded primitives (no catalogue model fitted the toy look).
+
 ## Rules
 
 1. **Night field.** Backgrounds are deep indigo, darker at the top, with a hint of violet at the horizon.
