@@ -17,6 +17,14 @@ Mood: a toy at night with one bright light. Celebrating at dusk.
 7. **Motion = ignition.** Things appear with a short flare (scale 0.9→1, glow 0→1→0.4, 300 ms). Particles may drift down slowly.
 8. **Type.** Rounded and heavy for headings (Fredoka, 600). Body text in Nunito. Body text is warm white, never pure white.
 
+9. **Full skeuomorphism.** Every control is a physical object with thickness:
+   - Raised parts (buttons, cards, chips) show a visible side wall under them, a glossy highlight at the top, and shade at the bottom.
+   - Pressing a part sinks it into its wall. Nothing just changes colour.
+   - Wells (inputs, toggle tracks, slider grooves) are cut into the surface, with an inner shadow.
+   - Knobs and slider thumbs are lit balls. A toggle that is on glows with spark light.
+   - Panels are smoked lenses in a black rim, with a diagonal glare across them.
+   - Cards tilt toward the pointer.
+
 ## Tokens
 
 See `tokens.css`. Preview: `specimen.html`.

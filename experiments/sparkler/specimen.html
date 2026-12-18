@@ -12,30 +12,68 @@ main{position:relative;max-width:420px;margin:0 auto;padding:0 16px 120px}
 .hero{display:block;width:calc(100% + 32px);margin:0 -16px 8px;height:58vh;min-height:360px}
 h1{font:600 2.4rem/1.1 var(--sp-font-head);margin:0 0 4px}
 p.dim{color:var(--sp-text-dim);margin:0 0 32px}
-.spark{position:relative;height:200px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:24px}
-.stick{width:10px;height:110px;border-radius:5px;background:repeating-linear-gradient(45deg,var(--sp-beak) 0 6px,var(--sp-duck) 6px 10px)}
-.flare{position:absolute;bottom:104px;width:14px;height:14px;border-radius:50%;background:var(--sp-spark);box-shadow:var(--sp-glow);animation:flick .15s infinite alternate}
-.p{position:absolute;bottom:110px;width:3px;height:3px;border-radius:50%;background:var(--sp-spark);box-shadow:0 0 6px var(--sp-flame);animation:fly 1.2s linear infinite}
-@keyframes flick{to{transform:scale(1.25)}}
-@keyframes fly{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
-.card{background:var(--sp-gloss);color:#4a2a05;border-radius:var(--sp-radius);padding:20px;box-shadow:var(--sp-lift);margin-bottom:16px;animation:ignite var(--sp-ignite) both}
+
+/* ---- Skeuomorphic 3D kit: every element has thickness, gloss and a press ---- */
+.card{position:relative;background:var(--sp-gloss);color:#4a2a05;border-radius:var(--sp-radius);padding:22px;margin:0 0 26px;
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.7),inset 0 -6px 10px rgba(150,80,0,.35),0 6px 0 var(--sp-duck-shade),0 7px 0 #8a5208,0 18px 28px rgba(0,0,0,.55);
+  transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s;animation:ignite var(--sp-ignite) both}
+.card::before{content:"";position:absolute;left:14px;right:40%;top:7px;height:28%;border-radius:999px;background:linear-gradient(#fff9,#fff0);pointer-events:none}
 .card h2{font:600 1.4rem var(--sp-font-head);margin:0 0 4px}
-.glass{background:var(--sp-glass);backdrop-filter:var(--sp-blur);-webkit-backdrop-filter:var(--sp-blur);box-shadow:var(--sp-rim),0 10px 30px rgba(0,0,0,.4);border-radius:var(--sp-radius);padding:20px;margin-bottom:16px}
-.btn{display:block;width:100%;border:0;border-radius:var(--sp-radius-pill);padding:16px;font:600 1.15rem var(--sp-font-head);color:#fff;background:var(--sp-gloss-beak);box-shadow:var(--sp-lift);cursor:pointer;transition:transform .1s}
-.btn:active{transform:scale(.96)}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px}
-.sw{border-radius:16px;height:64px;box-shadow:var(--sp-lift);font-size:.7rem;display:flex;align-items:flex-end;padding:6px;color:#000a}
+.glass{position:relative;background:linear-gradient(160deg,#2a2440cc,#08060ee6 55%);backdrop-filter:var(--sp-blur);-webkit-backdrop-filter:var(--sp-blur);
+  border-radius:var(--sp-radius);padding:20px;margin-bottom:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.6),0 0 0 3px #050308,0 0 0 4px #ffffff14,0 5px 0 3px #000,0 18px 30px rgba(0,0,0,.55)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#ffffff1c 38%,transparent 46%);pointer-events:none}
+.btn{position:relative;display:block;width:100%;border:0;border-radius:var(--sp-radius-pill);padding:16px;font:600 1.2rem var(--sp-font-head);color:#fff;
+  text-shadow:0 -1px 0 #8a1f12,0 1px 0 #ff9a7a;background:var(--sp-gloss-beak);cursor:pointer;
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.55),inset 0 -5px 8px rgba(90,10,0,.4),0 8px 0 var(--sp-beak-shade),0 9px 0 #5a120c,0 20px 24px rgba(0,0,0,.6);
+  transition:transform .08s,box-shadow .08s}
+.btn::before{content:"";position:absolute;left:10%;right:10%;top:4px;height:40%;border-radius:999px;background:linear-gradient(#ffffffa0,#fff0)}
+.btn:active,.btn.pressed{transform:translateY(7px);box-shadow:inset 0 3px 2px rgba(255,255,255,.4),inset 0 -3px 6px rgba(90,10,0,.4),0 1px 0 var(--sp-beak-shade),0 2px 0 #5a120c,0 6px 10px rgba(0,0,0,.6)}
+.row{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.round{width:60px;height:60px;flex:none;border:0;border-radius:50%;font-size:1.5rem;cursor:pointer;background:var(--sp-gloss);color:#6a3a05;
+  box-shadow:inset 0 3px 2px #fff9,inset 0 -5px 8px #a0600055,0 6px 0 var(--sp-duck-shade),0 7px 0 #8a5208,0 14px 16px #0009;transition:transform .08s,box-shadow .08s}
+.round:active{transform:translateY(5px);box-shadow:inset 0 3px 2px #fff7,0 1px 0 var(--sp-duck-shade),0 2px 0 #8a5208,0 4px 6px #0009}
+/* Rocker toggle */
+.toggle{position:relative;width:88px;height:46px;flex:none;border-radius:999px;cursor:pointer;background:#07050c;
+  box-shadow:inset 0 4px 8px #000,inset 0 -1px 0 #ffffff22,0 1px 0 #ffffff18}
+.toggle input{display:none}
+.toggle i{position:absolute;top:4px;left:4px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d0c0 45%,#8a8070);
+  box-shadow:0 4px 0 #5a5248,0 8px 10px #000a;transition:left .2s cubic-bezier(.3,1.5,.5,1),background .2s}
+.toggle input:checked+i{left:46px;background:radial-gradient(circle at 35% 30%,#fff8c0,var(--sp-duck) 45%,var(--sp-duck-shade));box-shadow:0 4px 0 #8a5208,0 0 18px var(--sp-flame),0 8px 10px #000a}
+.toggle input:checked~b{opacity:1}
+.toggle b{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ffb34755,transparent);opacity:0;transition:opacity .2s}
+/* Inset well input */
+.well{flex:1;border:0;border-radius:18px;padding:14px 16px;font:700 1rem var(--sp-font-body);color:var(--sp-text);background:#07050c;
+  box-shadow:inset 0 4px 8px #000,inset 0 -1px 0 #ffffff22,0 1px 0 #ffffff18;outline:none}
+.well:focus{box-shadow:inset 0 4px 8px #000,0 0 0 3px var(--sp-duck),0 0 18px var(--sp-flame)}
+.well::placeholder{color:var(--sp-text-dim)}
+/* Slider: groove + ball */
+.slider{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;background:#07050c;box-shadow:inset 0 3px 6px #000,0 1px 0 #ffffff18;margin:14px 0 6px}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb39a,var(--sp-beak) 50%,var(--sp-beak-shade));box-shadow:0 4px 0 #5a120c,0 8px 10px #000a;cursor:grab}
+.slider::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--sp-beak)}
+.label{font:600 .85rem var(--sp-font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--sp-text-dim);margin:0 0 10px}
+/* Vinyl chips */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.sw{position:relative;border-radius:16px;height:58px;font:600 .7rem var(--sp-font-head);display:flex;align-items:flex-end;padding:6px 8px;color:#0009;
+  box-shadow:inset 0 3px 2px #fff8,inset 0 -4px 6px #0004,0 5px 0 color-mix(in srgb,currentColor 0%,#000 55%),0 12px 14px #0008}
+.sw::before{content:"";position:absolute;left:8px;right:30%;top:4px;height:30%;border-radius:999px;background:linear-gradient(#fff8,#fff0)}
 @keyframes ignite{0%{transform:scale(.9);filter:brightness(1.8)}60%{filter:brightness(1.3)}100%{transform:none;filter:none}}
-.dock{position:fixed;left:16px;right:16px;bottom:16px;max-width:388px;margin:0 auto}
+.dock{position:fixed;left:16px;right:16px;bottom:22px;max-width:388px;margin:0 auto}
 </style></head><body>
 <div class="bokeh" id="bokeh"></div>
 <main>
   <canvas id="hero" class="hero"></canvas>
   <h1>Sparkler</h1>
   <p class="dim">Experimental: a toy, at night, holding one bright light.</p>
-  <div class="card"><h2>Hero card</h2>Glossy vinyl yellow. One per view.</div>
-  <div class="glass"><strong>Glass sheet</strong><br><span style="color:var(--sp-text-dim)">Dark lenses for overlays and secondary content.</span></div>
-  <div class="glass"><div class="swatches">
+  <div class="card" id="card"><h2>Hero card</h2>Glossy vinyl yellow. Tilt me.</div>
+  <div class="glass">
+    <p class="label">Controls</p>
+    <div class="row"><button class="round" aria-label="Add">+</button><button class="round" aria-label="Star">★</button>
+      <label class="toggle" aria-label="Lights"><input type="checkbox" checked><i></i><b></b></label></div>
+    <div class="row"><input class="well" placeholder="Name your duck"></div>
+    <p class="label">Spark size</p><input class="slider" type="range" value="60">
+  </div>
+  <p class="label">Vinyl chips</p><div class="swatches">
     <div class="sw" style="background:var(--sp-night);color:#fff8">night</div>
     <div class="sw" style="background:var(--sp-dusk);color:#fff8">dusk</div>
     <div class="sw" style="background:var(--sp-duck)">duck</div>
@@ -48,7 +86,10 @@ p.dim{color:var(--sp-text-dim);margin:0 0 32px}
 <script>
 const b=document.getElementById('bokeh'),c=['#ffb347','#e8553a','#fff6d8','#7a8cff'];
 for(let i=0;i<8;i++){const e=document.createElement('i'),s=10+Math.random()*30;Object.assign(e.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',top:55+Math.random()*40+'%',background:c[i%4]});b.appendChild(e)}
-document.querySelector('.btn').onclick=()=>{const k=document.querySelector('.card');k.style.animation='none';k.offsetWidth;k.style.animation=''};
+const k=document.getElementById('card');
+document.querySelector('.btn').onclick=()=>{k.style.animation='none';k.offsetWidth;k.style.animation=''};
+k.onpointermove=e=>{const r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');k.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')};
+k.onpointerleave=()=>{k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')};
 </script>
 <script type="module">import {mountSparkler} from "./scene.js"; mountSparkler(document.getElementById("hero"));</script>
 </body></html>
